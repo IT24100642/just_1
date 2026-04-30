@@ -2,7 +2,7 @@ import { Router } from "express";
 import mongoose from "mongoose";
 import { requireCustomer } from "../middleware/auth.js";
 import Review, { REVIEW_CATEGORIES } from "../models/Review.js";
-import { analyzeReviewSentiment } from "../services/reviewSentiment.js";
+import { analyzeReviewSentiment } from "../services/api-services/reviewSentiment.js";
 import { customerHasInStayBooking } from "../lib/customerActiveStay.js";
 
 const router = Router();

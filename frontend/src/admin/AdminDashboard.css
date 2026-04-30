@@ -9,6 +9,56 @@
   align-items: flex-start;
 }
 
+.admin-ai-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 260;
+  border: 1px solid rgba(201, 169, 98, 0.35);
+  background: linear-gradient(135deg, rgba(201, 169, 98, 0.92), rgba(201, 169, 98, 0.22));
+  color: #14110e;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.admin-ai-fab:hover {
+  filter: brightness(1.05);
+}
+
+.admin-ai-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 310;
+  background: rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.admin-ai-modal {
+  width: min(520px, 100%);
+  border-radius: 12px;
+  border: 1px solid var(--mv-cream-12);
+  background: var(--mv-bg-elevated);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.admin-ai-modal h3 {
+  margin: 0;
+}
+
+.admin-ai-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .admin-dashboard-search input {
   width: 260px;
   max-width: 100%;

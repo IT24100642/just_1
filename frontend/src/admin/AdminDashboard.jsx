@@ -30,6 +30,7 @@ export default function AdminDashboard() {
   const [pwdMsg, setPwdMsg] = useState("");
   const [pwdErr, setPwdErr] = useState("");
   const [passwordModalOpen, setPasswordModalOpen] = useState(false);
+  const [aiModalOpen, setAiModalOpen] = useState(false);
   const today = new Date();
   const cal = buildMonthGrid(today);
   const monthLabel = today.toLocaleString([], { month: "long", year: "numeric" });
@@ -266,6 +267,37 @@ export default function AdminDashboard() {
               </button>
             </div>
           </form>
+        </div>
+      ) : null}
+
+      <button
+        type="button"
+        className="admin-ai-fab"
+        onClick={() => setAiModalOpen(true)}
+        aria-label="Open AI insights"
+      >
+        AI Insights
+      </button>
+
+      {aiModalOpen ? (
+        <div className="admin-ai-modal-overlay" role="presentation" onClick={() => setAiModalOpen(false)}>
+          <div
+            className="admin-ai-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="AI insights"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3>AI insights (coming soon)</h3>
+            <p className="panel-muted">
+              This space will surface AI-driven summaries and alerts for operations, staffing, and guest sentiment.
+            </p>
+            <div className="admin-ai-modal-actions">
+              <button type="button" className="btn-primary-sm" onClick={() => setAiModalOpen(false)}>
+                Close
+              </button>
+            </div>
+          </div>
         </div>
       ) : null}
     </div>

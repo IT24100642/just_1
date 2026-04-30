@@ -4,7 +4,7 @@ import { requireAdmin } from "../middleware/auth.js";
 import IssueReport, { ISSUE_STATUSES } from "../models/IssueReport.js";
 import Staff from "../models/Staff.js";
 import Notification from "../models/Notification.js";
-import { notifyCustomer, notifyStaff } from "../services/notifications.js";
+import { notifyCustomer, notifyStaff } from "../services/api-services/notifications.js";
 
 const router = Router();
 router.use(requireAdmin);

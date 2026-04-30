@@ -1,5 +1,5 @@
-import Notification from "../models/Notification.js";
-import Staff from "../models/Staff.js";
+import Notification from "../../models/Notification.js";
+import Staff from "../../models/Staff.js";
 
 export async function notifyCustomer(customerId, title, message, issueReport = null) {
   if (!customerId) return;

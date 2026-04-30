@@ -9,6 +9,7 @@ export default function StaffLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [passwordModalOpen, setPasswordModalOpen] = useState(false);
+  const [aiModalOpen, setAiModalOpen] = useState(false);
   const topbarRef = useRef(null);
 
   useEffect(() => {
@@ -38,6 +39,11 @@ export default function StaffLayout() {
           )}
         </div>
         <div className="staff-top-actions">
+          {profile?.roleName === "Review Manager" && location.pathname.startsWith("/staff/reviews") ? (
+            <button type="button" className="staff-ai-btn" onClick={() => setAiModalOpen(true)}>
+              AI Insights
+            </button>
+          ) : null}
           <NavLink
             to="/staff/dashboard"
             className={({ isActive }) => "staff-nav-link" + (isActive ? " staff-nav-link--active" : "")}
@@ -117,6 +123,27 @@ export default function StaffLayout() {
         <Outlet />
       </main>
       {passwordModalOpen ? <StaffChangePasswordModal onClose={() => setPasswordModalOpen(false)} /> : null}
+      {aiModalOpen ? (
+        <div className="staff-ai-overlay" role="presentation" onClick={() => setAiModalOpen(false)}>
+          <div
+            className="staff-ai-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="AI insights"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3>AI insights (coming soon)</h3>
+            <p>
+              This will summarize review sentiment, detect recurring themes, and suggest response templates for your team.
+            </p>
+            <div className="staff-ai-actions">
+              <button type="button" className="staff-ai-close" onClick={() => setAiModalOpen(false)}>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

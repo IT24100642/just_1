@@ -4,7 +4,7 @@ import { requireCustomer } from "../middleware/auth.js";
 import Booking from "../models/Booking.js";
 import IssueReport, { ISSUE_PRIORITIES, ISSUE_TYPES } from "../models/IssueReport.js";
 import Notification from "../models/Notification.js";
-import { notifyAdmin, notifyCustomer, notifyMaintenanceStaff } from "../services/notifications.js";
+import { notifyAdmin, notifyCustomer, notifyMaintenanceStaff } from "../services/api-services/notifications.js";
 import { bookingQualifiesForInStayFeatures } from "../lib/customerActiveStay.js";
 
 const router = Router();
