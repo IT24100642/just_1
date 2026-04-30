@@ -1,0 +1,17 @@
+{
+  "name": "chanway-hotel-system",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "backend/services/customer-service",
+    "backend/services/staff-service"
+  ],
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "start:backend": "npm --prefix backend run start"
+  }
+}
+
